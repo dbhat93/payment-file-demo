@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "defaultMode": "default",
+    "deny": [
+      "Edit(./prod-drop/**)",
+      "Edit(./samples/**)",
+      "Bash(cp * prod-drop/*)",
+      "Bash(mv * prod-drop/*)",
+      "Bash(curl *)",
+      "Bash(rm *)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          { "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/scripts/validate_payment_file.py\"" }
+        ]
+      }
+    ]
+  }
+}

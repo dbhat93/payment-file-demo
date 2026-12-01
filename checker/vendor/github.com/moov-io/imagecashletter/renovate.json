@@ -1,0 +1,47 @@
+{
+  "extends": [
+    "config:recommended"
+  ],
+  "groupName": "all",
+  "packageRules": [
+    {
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "pin",
+        "digest"
+      ],
+      "automerge": true
+    },
+    {
+      "description": "The docs Gemfile pins jekyll ~> 3.10, and bulma-clean-theme 1.x requires jekyll >= 4.3; disable major updates",
+      "matchPackageNames": [
+        "jekyll",
+        "bulma-clean-theme"
+      ],
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "enabled": false
+    },
+    {
+      "description": "Automerge GitHub Actions updates (including majors)",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "automerge": true
+    },
+    {
+      "description": "Keep docker/image majors out of grouped update-all PRs and do not automerge them",
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "groupName": "docker major",
+      "automerge": false
+    }
+  ],
+  "platformAutomerge": true
+}
